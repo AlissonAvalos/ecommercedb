@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Resultados de búsqueda</h2>
+    <div class="row">
+        {% for producto in productos %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text">Categoría: {{ producto.categoria.nombre }}</p>
+                    <p class="card-text">Precio: ${{ producto.precio }}</p>
+                    <a href="{% url 'detalle_producto' producto.pk %}" class="btn btn-primary">Ver detalle</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No se encontraron productos.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

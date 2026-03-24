@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load normalizar %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+        {% endif %}
+        <div class="card-body">
+            <h3 class="card-title">{{ producto.nombre }}</h3>
+            <p class="card-text">{{ producto.descripcion }}</p>
+            <p class="fw-bold">Precio: ${{ producto.precio }}</p>
+            <a href="{% url 'ver_productos' %}" class="btn btn-secondary">Volver</a>
+            <a href="{% url 'agregar_al_carrito' producto.pk %}" class="btn btn-primary">Agregar al carrito</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

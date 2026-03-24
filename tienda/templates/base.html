@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>E-commerce</title>
+    {% load static %}
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#8B5E3C;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">Mi tienda Artesana</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                    {% if user.rol == 'cliente' %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ver_productos' %}">Ver productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ver_carrito' %}">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">Mi perfil</a></li>
+                    {% elif user.rol == 'admin' %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'admin_dashboard' %}">Panel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ver_carrito' %}">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ver_productos' %}">Ver productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listar_pedidos' %}">Pedidos de clientes</a>
+                    </li>
+                    {% endif %}
+
+                    {% if user.is_superuser %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registro_admin' %}">Registrar
+                            Administrador</a></li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link"
+                                style="border:none; background:none; padding:0;">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registro_cliente' %}">Registrarse</a></li>
+                    {% endif %}
+                </ul>
+
+                {% if user.is_authenticated %}
+                <!-- 🔎 Buscador -->
+                <form class="d-flex" method="get" action="{% url 'buscar_productos' %}">
+                    <input class="form-control me-2" type="search" name="q" placeholder="Buscar producto...">
+                    <button class="btn btn-outline-light" type="submit">Buscar</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+  });
+</script>
+</body>
+
+</html>

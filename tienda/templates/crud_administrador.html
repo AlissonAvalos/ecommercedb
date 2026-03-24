@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1>Bienvenido {{ user.username }}</h1>
+    <p class="lead">Usa el menú superior o las tarjetas para gestionar categorías, productos, stock y clientes.</p>
+
+    <div class="row mt-4">
+        <!-- Categorías -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Categorías</h5>
+                    <p class="card-text">Administra las categorías de productos.</p>
+                    <a href="{% url 'listar_categorias' %}" class="btn btn-primary">Ir a Categorías</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Productos</h5>
+                    <p class="card-text">Gestiona el catálogo de productos.</p>
+                    <a href="{% url 'listar_productos' %}" class="btn btn-success">Ir a Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Stock</h5>
+                    <p class="card-text">Controla las existencias disponibles.</p>
+                    <a href="{% url 'listar_stock' %}" class="btn btn-warning">Ir a Stock</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clientes -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Clientes</h5>
+                    <p class="card-text">Visualiza la lista de clientes registrados.</p>
+                    <a href="{% url 'listar_clientes' %}" class="btn btn-info">Ver Clientes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

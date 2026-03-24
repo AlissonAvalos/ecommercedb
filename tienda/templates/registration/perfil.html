@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Mi perfil</h2>
+    <table class="table table-bordered">
+        <tr>
+            <th>Nombre</th>
+            <td>{{ usuario.username }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ usuario.email }}</td>
+        </tr>
+        <tr>
+            <th>Teléfono</th>
+            <td>{{ usuario.telefono }}</td>
+        </tr>
+        <tr>
+            <th>Dirección</th>
+            <td>{{ usuario.direccion }}</td>
+        </tr>
+    </table>
+
+    <a href="{% url 'editar_perfil' %}" class="btn btn-warning">Editar</a>
+    <a href="{% url 'eliminar_perfil' %}" class="btn btn-danger">Eliminar</a>
+</div>
+{% endblock %}

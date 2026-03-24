@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load normalizar %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Productos Artesanales</h2>
+
+    {% for categoria in categorias %}
+    <div class="mb-5">
+        <h3 class="text-primary">{{ categoria.nombre }}</h3>
+        <div class="row">
+            {% for producto in categoria.producto_set.all %}
+            <div class="col-md-4 mb-4">
+                <a href="{% url 'detalle_producto' producto.pk %}" class="text-decoration-none text-dark">
+                    <div class="card shadow-sm border-0 h-100">
+                    {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+                    {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ producto.nombre }}</h5>
+                            <p class="fw-bold">Precio: ${{ producto.precio }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p class="text-muted">No hay productos en esta categoría.</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

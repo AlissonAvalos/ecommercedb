@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mis pedidos</h2>
+
+{% for pedido in pedidos %}
+<h3>Pedido #{{ pedido.id }} - {{ pedido.fecha }}</h3>
+<p>Estado: {{ pedido.estado }} | Pago: {{ pedido.metodo_pago }}</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for detalle in pedido.detalles.all %}
+        <tr>
+            <td>{{ detalle.producto_codigo }}</td>
+            <td>{{ detalle.cantidad }}</td>
+            <td>{{ detalle.precio_unitario }}</td>
+            <td>{{ detalle.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+
+{% endblock %}

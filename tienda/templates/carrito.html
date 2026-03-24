@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Carrito de Compras</h2>
+  
+    {% if productos %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in productos %}
+            <tr>
+                <td>{{ item.producto.nombre }}</td>
+                <td>${{ item.producto.precio }}</td>
+                <td>{{ item.cantidad }}</td>
+                <td>${{ item.subtotal }}</td>
+                <td>
+                    <a href="{% url 'actualizar_carrito' item.producto.codigo 'aumentar' %}"
+                        class="btn btn-success btn-sm">+</a>
+                    <a href="{% url 'actualizar_carrito' item.producto.codigo 'disminuir' %}"
+                        class="btn btn-warning btn-sm">-</a>
+                    <a href="{% url 'actualizar_carrito' item.producto.codigo 'eliminar' %}"
+                        class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4>Total: ${{ total_compra }}</h4>
+
+    <div class="mt-3">
+        <a href="{% url 'actualizar_carrito' 'dummy' 'vaciar' %}" class="btn btn-outline-danger">Vaciar carrito</a>
+        <a href="{% url 'realizar_pedido' %}" class="btn btn-primary">Comprar</a>
+    </div>
+    {% else %}
+    <p>Tu carrito está vacío.</p>
+    {% endif %}
+</div>
+{% endblock %}
